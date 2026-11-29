@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Frequency Generator Indonesia — Tone, Sweep & Noise</title>
-  <meta name="description" content="Frequency generator gratis: tone sine/square/sawtooth/triangle 1–20000 Hz, frequency sweep dengan loop, white/pink/brown noise dengan bandpass, visualizer, dan export WAV." />
+  <meta name="description" content="Frequency generator gratis: tone sine/square/sawtooth/triangle 1–20000 Hz, frequency sweep ping-pong dengan loop, white/pink/brown noise dengan filter min–max, visualizer, dan export WAV." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -110,7 +110,7 @@
         <h2>🔁 Frequency Sweep + Loop</h2>
         <span id="sweepStatus" class="badge">Berhenti</span>
       </div>
-      <p class="muted">Mainkan sapuan frekuensi dari frekuensi awal ke frekuensi akhir dalam durasi tertentu. Aktifkan <strong>Loop</strong> untuk mengulang terus-menerus (cocok untuk burn-in speaker / tes ruangan).</p>
+      <p class="muted">Mainkan sapuan frekuensi dari frekuensi awal ke frekuensi akhir dalam durasi tertentu. Saat <strong>Loop ping-pong</strong> aktif, alurnya: mulai → akhir → mulai → akhir… (naik, turun, naik lagi) — cocok untuk burn-in speaker / tes ruangan.</p>
 
       <div class="grid-2">
         <div>
@@ -148,7 +148,7 @@
           </div>
 
           <div class="check-row">
-            <label><input type="checkbox" id="sweepLoop" checked /> 🔁 Loop terus sampai Stop</label>
+            <label><input type="checkbox" id="sweepLoop" checked /> 🔁 Loop ping-pong (naik → turun → naik…)</label>
             <label><input type="checkbox" id="sweepContinue" /> Lanjutkan nada setelah sweep selesai</label>
           </div>
 
@@ -178,10 +178,10 @@
     <!-- ============ NOISE ============ -->
     <section id="noise" class="card">
       <div class="card-head">
-        <h2>🌊 White / Pink / Brown Noise + Bandpass</h2>
+        <h2>🌊 White / Pink / Brown Noise + Filter Min–Max</h2>
         <span id="noiseStatus" class="badge">Berhenti</span>
       </div>
-      <p class="muted">Noise untuk tes speaker, masking suara, relaksasi, atau kalibrasi. Aktifkan <strong>Bandpass</strong> untuk hanya meloloskan pita frekuensi tertentu.</p>
+      <p class="muted">Noise untuk tes speaker, masking suara, relaksasi, atau kalibrasi. Aktifkan <strong>Filter Min–Max</strong> untuk hanya meloloskan rentang frekuensi tertentu (mis. 200 Hz – 2000 Hz).</p>
 
       <div class="grid-2">
         <div>
@@ -197,20 +197,15 @@
           <input id="noiseVol" type="range" min="0" max="100" value="30" />
 
           <div class="bandpass-box">
-            <label class="check"><input type="checkbox" id="bpEnable" /> 🎚️ Aktifkan Bandpass Filter</label>
-            <label class="label" for="bpFreq">Frekuensi tengah: <span id="bpFreqLabel">1000 Hz</span></label>
-            <input id="bpFreqSlider" type="range" min="0" max="1000" value="500" />
-            <div class="form-grid">
-              <div>
-                <label class="label" for="bpFreqInput">Hz tepat</label>
-                <input id="bpFreqInput" type="number" min="20" max="20000" value="1000" />
-              </div>
-              <div>
-                <label class="label" for="bpQ">Q (ketajaman): <span id="bpQLabel">1.0</span></label>
-                <input id="bpQ" type="range" min="0.5" max="10" step="0.1" value="1" />
-              </div>
-            </div>
-            <p class="muted small">Q kecil = pita lebar, Q besar = pita sempit/tajam. Perubahan berlaku live saat noise berbunyi.</p>
+            <label class="check"><input type="checkbox" id="filtEnable" checked /> 🎚️ Aktifkan Filter Frekuensi (Min – Max)</label>
+            <p class="muted small" style="margin:6px 0 0">Rentang aktif: <strong id="filtRangeLabel">20 Hz – 20000 Hz</strong></p>
+            <label class="label" for="filtMinSlider">Frekuensi minimum (batas bawah): <span id="filtMinLabel">20 Hz</span></label>
+            <input id="filtMinSlider" type="range" min="0" max="1000" value="0" />
+            <input id="filtMinInput" type="number" min="20" max="20000" value="20" />
+            <label class="label" for="filtMaxSlider">Frekuensi maksimum (batas atas): <span id="filtMaxLabel">20000 Hz</span></label>
+            <input id="filtMaxSlider" type="range" min="0" max="1000" value="1000" />
+            <input id="filtMaxInput" type="number" min="20" max="20000" value="20000" />
+            <p class="muted small">Cara pakai: mis. Min 200 Hz + Max 2000 Hz = hanya noise 200–2000 Hz yang terdengar. Perubahan berlaku live saat noise berbunyi. File WAV ikut terfilter.</p>
           </div>
         </div>
 
